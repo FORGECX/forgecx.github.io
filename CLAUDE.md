@@ -1,7 +1,12 @@
-# PICXEL Studio (site de download e identidade da suíte)
+# FORGECX (site de download e identidade da empresa)
 
-Empresa fictícia do Antonio (nome escolhido em 26/11/2026) que distribui os apps criativos dele para qualquer pessoa:
-**HUBCX, AEFX, PHOTOCX e KPROX**. Plano completo no cérebro do MN: `AgenteMN/cerebro/padroes/suite-distribuivel.md`.
+Empresa do Antonio que distribui os apps dele, para pessoas próximas e depois para o público. Nome **FORGECX** desde
+30/11/2026 (era PICXEL Studio, escolhido em 26/11; a organização do GitHub foi renomeada para `FORGECX` e o endereço
+antigo redireciona). Três linhas: **Conteúdo e redes** (HUBCX, AEFX, PHOTOCX, KPROX), **PC** (BoostCX, LockCX) e
+**Celular e casa** (CXCAM, LECX). Logo: a chama no hexágono (`identidade/forgecx.svg`, escolhido em 30/11). Os apps que
+não são criativos mantêm o logo deles (`identidade/boostcx.png`, `cxcam.png`); LockCX e LECX ainda sem logo (quadrado
+tracejado). Texto do topo (do Antonio, provisório): "Ferramentas sob medida · Apps para facilitar sua criação de
+conteúdo de maneira real." Plano completo no cérebro do MN: `AgenteMN/cerebro/padroes/suite-distribuivel.md`.
 Sempre em português do Brasil. Na conversa ele é "meu nobre".
 
 ## O que tem aqui
