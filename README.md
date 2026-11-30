@@ -1,7 +1,11 @@
-# PICXEL Studio
+# FORGECX
 
-Apps grátis para Windows para editar vídeo, criar posts e medir as redes: **HUBCX**, **AEFX**, **PHOTOCX** e **KPROX**.
+Ferramentas sob medida: apps grátis para facilitar sua criação de conteúdo de maneira real.
 
-Baixe em **https://picxel-studio.github.io**.
+- **Conteúdo e redes:** HUBCX, AEFX, PHOTOCX e KPROX
+- **PC:** BoostCX e LockCX
+- **Celular e casa:** CXCAM e LECX
 
-Claude e Claude Code são da Anthropic. A PICXEL Studio não tem ligação com a Anthropic.
+Baixe em **https://forgecx.github.io**.
+
+Claude e Claude Code são da Anthropic. A FORGECX não tem ligação com a Anthropic.
