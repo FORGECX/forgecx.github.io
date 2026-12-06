@@ -1,6 +1,6 @@
 // Página de download da FORGECX (antes PICXEL Studio; nome novo em 30/11/2026): lê a última release pública de cada
 // app (repositórios FORGECX/<app>, só com os instaladores; o código continua privado em cxildiner). Sem release = "Em
-// breve"; LockCX e LECX = "Em desenvolvimento" (nem procura). A API do GitHub sem login aceita 60 pedidos por hora por
+// breve"; LockCX = "Em desenvolvimento" (nem procura). O LECX tem dois downloads: o APK (celular) e o LECX PC. A API do GitHub sem login aceita 60 pedidos por hora por
 // IP: guarda a resposta por 10 min no navegador.
 const ORG = 'FORGECX'
 const { APPS, icone } = window.PX_ICONES
@@ -13,14 +13,14 @@ const INFO = {
   boostcx: { nome: 'BoostCX', img: 'identidade/boostcx.png', cor: '#7f9cff', desc: 'Deixa o Windows mais leve e rápido, com um visual de cartão de memória.', asset: /\.(exe|msi)$/i },
   lockcx:  { nome: 'LockCX', falta: 'LX', desc: 'Suas senhas guardadas com segurança, no formato aberto do KeePass.', dev: true },
   cxcam:   { nome: 'CXCAM', img: 'identidade/cxcam.png', cor: '#3ccbe6', plat: 'Android + Windows', desc: 'O celular vira a webcam do PC, com imagem melhor que a câmera do notebook.', asset: /\.(exe|msi)$/i },
-  lecx:    { nome: 'LECX', falta: 'LE', plat: 'Android', desc: 'Controle das luzes de LED e das TVs da casa pelo celular.', dev: true }
+  lecx:    { nome: 'LECX', img: 'identidade/lecx.png', cor: '#6f7dff', plat: 'Android + Windows', desc: 'Luzes de LED, TV, mouse e teclado do PC pelo celular.', asset: /^LECX-[\d.]+\.apk$/i, botao: 'Baixar para Android', extra: { asset: /^LECX-PC-Instalador-[\d.]+\.exe$/i, texto: 'Baixar para Windows' } }
 }
 const $ = s => document.querySelector(s)
 const mb = b => Math.round(b / 1048576) + ' MB'
 const data = s => new Date(s).toLocaleDateString('pt-BR')
 const nome = id => APPS[id]?.nome || INFO[id].nome
 const cor = id => APPS[id]?.g[1] || INFO[id].cor || '#888'
-// o logo de cada app: os criativos pelo icones.js, BoostCX e CXCAM pelo logo deles, LockCX e LECX ainda sem logo
+// o logo de cada app: os criativos pelo icones.js, BoostCX, CXCAM e LECX pelo logo deles, LockCX ainda sem logo
 const logo = id => APPS[id] ? icone(id) : INFO[id].img ? `<img src="${INFO[id].img}" alt="${nome(id)}">` : `<span class="sem-logo">${INFO[id].falta}</span>`
 
 async function ultima(id) {
@@ -37,6 +37,8 @@ async function ultima(id) {
       const j = await resp.json()
       const a = (j.assets || []).find(x => INFO[id].asset.test(x.name))
       if (a) r = { versao: j.tag_name.replace(/^v/, ''), url: a.browser_download_url, tamanho: a.size, data: j.published_at, notas: (j.body || '').trim() }
+      const x = INFO[id].extra && (j.assets || []).find(x => INFO[id].extra.asset.test(x.name))
+      if (r && x) r.extra = { url: x.browser_download_url, tamanho: x.size }
     }
   } catch {}
   try { sessionStorage.setItem(chave, JSON.stringify({ t: Date.now(), r })) } catch {}
@@ -62,7 +64,12 @@ Promise.all(todos.map(async id => [id, await ultima(id)])).then(lista => {
     const ct = $('#ct-' + id), bt = ct.querySelector('.botao'), est = ct.querySelector('.est')
     ct.querySelector('.v').textContent = ` · versão ${r.versao} · ${mb(r.tamanho)}`
     est.textContent = 'Disponível'; est.className = 'est ok'
-    bt.href = r.url; bt.textContent = 'Baixar'; bt.classList.remove('off')
+    bt.href = r.url; bt.textContent = INFO[id].botao || 'Baixar'; bt.classList.remove('off')
+    if (r.extra) {
+      const b2 = document.createElement('a')
+      b2.className = 'botao'; b2.href = r.extra.url; b2.textContent = INFO[id].extra.texto
+      bt.after(b2)
+    }
     if (id === 'hubcx') { $('#baixar-hub').href = r.url; $('#hub-info').textContent = `Versão ${r.versao} · ${mb(r.tamanho)} · instala e atualiza os outros apps para você.` }
     novidades.push({ id, ...r })
   }
