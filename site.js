@@ -4,12 +4,13 @@
 // IP: guarda a resposta por 10 min no navegador.
 const ORG = 'FORGECX'
 const { APPS, icone } = window.PX_ICONES
-const LINHAS = { criar: ['hubcx', 'aefx', 'photocx', 'kprox'], pc: ['boostcx', 'lockcx'], casa: ['cxcam', 'lecx'] }
+const LINHAS = { criar: ['hubcx', 'aefx', 'photocx', 'kprox', 'playcx'], pc: ['boostcx', 'lockcx'], casa: ['cxcam', 'lecx'] }
 const INFO = {
   hubcx:   { desc: 'A casa dos apps: instala e atualiza os outros. Cronograma, mídias, marcas e copy.', asset: /^HUBCX-Instalador-[\d.]+\.exe$/i },
   aefx:    { desc: 'Editor de vídeo: cortes, legendas, motions, rastreio de rosto e efeitos.', asset: /^AEFX-Setup-[\d.]+\.exe$/i },
   photocx: { desc: 'Posts, carrosséis, thumbnails e apresentações em camadas editáveis.', asset: /^PHOTOCX-Setup-[\d.]+\.exe$/i },
   kprox:   { desc: 'Painel das redes: números, comparativos e apresentações prontas.', asset: /^KPROX-Instalador-[\d.]+\.exe$/i },
+  playcx:  { desc: 'Toca o vídeo que o Windows não abre, como o 4K das câmeras Sony. Também fotos, áudios e prints.', asset: /^PLAYCX-Setup-[\d.]+\.exe$/i },
   boostcx: { nome: 'BoostCX', img: 'identidade/boostcx.png', cor: '#7f9cff', desc: 'Deixa o Windows mais leve e rápido, com um visual de cartão de memória.', asset: /\.(exe|msi)$/i },
   lockcx:  { nome: 'LockCX', falta: 'LX', desc: 'Suas senhas guardadas com segurança, no formato aberto do KeePass.', dev: true },
   cxcam:   { nome: 'CXCAM', img: 'identidade/cxcam.png', cor: '#3ccbe6', plat: 'Android + Windows', desc: 'O celular vira a webcam do PC, com imagem melhor que a câmera do notebook.', asset: /\.(exe|msi)$/i },
